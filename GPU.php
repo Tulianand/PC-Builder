@@ -2,54 +2,58 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>GPUs</title>
-    <style>
-        body { background:#f2f2f2; font-family: verdana; }
-        .bord { border:5px solid black; border-radius:25px; background:white; text-align:center; padding:10px; }
-        table, th, td { border:2px solid black; border-collapse:collapse; padding:8px; text-align:center; }
-        table { width:95%; margin:auto; }
-        button { padding:5px 40px; font-weight:bold; cursor:pointer; transition:0.3s; }
-        button:hover { background:#008CBA; color:white; }
-        a { text-decoration:none; }
-        h2 { text-align:center; color: rgb(34,20,155); }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPUs — PC Builder</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="bord"><h1 style="color:rgb(34,20,155);">GPUs</h1></div>
-    <br>
-    <div style="text-align:center">
-        <a href="build.php"><button>🔧 BUILD</button></a>
-        &nbsp;
-        <a href="PCBuild.html"><button>🏠 HOME</button></a>
+<nav>
+    <a href="PCBuild.html" class="nav-logo">PC<span>BUILD</span></a>
+    <div class="nav-links">
+        <a href="PCBuild.html">Home</a>
+        <a href="build.php">My Build</a>
+        <a href="CPU.php">CPUs</a>
+        <a href="GPU.php" class="active">GPUs</a>
     </div>
-    <br>
-    <form action="addgpu.php" method="get" style="text-align:center">
-        GPU Name: <input type="text" name="gpu" style="font-size:18px; padding:5px;">
-        <input type="submit" value="ADD GPU TO YOUR BUILD" style="padding:5px 20px; font-weight:bold;">
+</nav>
+<div class="page-header">
+    <h1>🎮 <span>GPU</span> Listings</h1>
+    <a href="build.php" class="btn btn-primary">⚡ My Build</a>
+</div>
+<div class="add-form">
+    <label>Add to build:</label>
+    <form action="addgpu.php" method="get" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <input type="text" name="gpu" placeholder="Type exact GPU name...">
+        <input type="submit" value="➕ Add GPU to Build">
     </form>
-    <br>
-    <?php
-        $conn = mysqli_connect("localhost","root","","package");
-        $sql = "SELECT NAME, ARCHITECTURE, VARIANT, LAUNCH_DATE, TDP, PRICE, FABRICATION, M_SIZE, M_BANDWIDTH, M_TYPE FROM GPU;";
-        $result = $conn->query($sql);
-        if($result->num_rows > 0) {
-            while($row = $result->fetch_assoc()) {
-                echo "<h2>".$row["NAME"]."</h2>";
-                echo '<table><tr>
-                <td><b>ARCHITECTURE:</b><br>'.$row["ARCHITECTURE"].'</td>
-                <td><b>VARIANT:</b><br>'.$row["VARIANT"].'</td>
-                <td><b>LAUNCH DATE:</b><br>'.$row["LAUNCH_DATE"].'</td>
-                <td><b>TDP:</b><br>'.$row["TDP"].'W</td>
-                <td><b>FABRICATION:</b><br>'.$row["FABRICATION"].'nm</td>
-                </tr><tr>
-                <td><b>MEMORY SIZE:</b><br>'.$row["M_SIZE"].'GB</td>
-                <td><b>MEMORY BANDWIDTH:</b><br>'.$row["M_BANDWIDTH"].' GB/s</td>
-                <td><b>MEMORY TYPE:</b><br>'.$row["M_TYPE"].'</td>
-                <td colspan="2"><b>PRICE: ₹</b>'.$row["PRICE"].'</td>
-                </tr></table>';
-            }
+</div>
+<div style="padding:32px 0;">
+<?php
+    $conn = mysqli_connect("localhost","root","","package");
+    $sql = "SELECT NAME,ARCHITECTURE,VARIANT,LAUNCH_DATE,TDP,PRICE,FABRICATION,M_SIZE,M_BANDWIDTH,M_TYPE FROM gpu ORDER BY PRICE ASC;";
+    $result = $conn->query($sql);
+    if($result && $result->num_rows > 0) {
+        while($row = $result->fetch_assoc()) {
+            echo '<div class="component-card fade-up">';
+            echo '<h2>'.htmlspecialchars($row["NAME"]).'</h2>';
+            echo '<table class="specs-table"><tr>';
+            echo '<td>Architecture</td><td>'.$row["ARCHITECTURE"].'</td>';
+            echo '<td>Variant</td><td>'.$row["VARIANT"].'</td>';
+            echo '<td>Launch Date</td><td>'.$row["LAUNCH_DATE"].'</td>';
+            echo '<td>TDP</td><td>'.$row["TDP"].' W</td>';
+            echo '</tr><tr>';
+            echo '<td>Fabrication</td><td>'.$row["FABRICATION"].' nm</td>';
+            echo '<td>Memory</td><td>'.$row["M_SIZE"].' GB</td>';
+            echo '<td>Bandwidth</td><td>'.$row["M_BANDWIDTH"].' GB/s</td>';
+            echo '<td>Mem Type</td><td>'.$row["M_TYPE"].'</td>';
+            echo '</tr><tr>';
+            echo '<td class="price-cell">Price</td><td class="price-cell">₹ '.number_format($row["PRICE"],2).'</td>';
+            echo '<td colspan="6"></td></tr></table></div>';
         }
-        mysqli_close($conn);
-    ?>
+    }
+    mysqli_close($conn);
+?>
+</div>
+<footer>© 2026 <span>PC BUILD</span> — All Rights Reserved</footer>
 </body>
 </html>

@@ -4,80 +4,94 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PC Builder</title>
-    <style>
-        .container{
-            position: relative;
-            text-align: center;
-        }
-        .op{
-            opacity:0.9;
-        }
-        img{
-            border:5px solid rgb(0, 0, 0);
-            border-radius: 15px;
-            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
-        }
-        .bord{
-            border: 5px solid rgb(0, 0, 0);
-            border-radius: 25px;
-            background-color: white;
-        }
-        button{
-            padding: 5px 100px;
-            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
-            transition-duration: 0.4s;
-            font-weight: bold;
-        }
-        button:hover{
-            background-color: #008CBA;
-            color: white;
-        }  
-        .build
-        {
-            margin: auto;
-            display: block;
-        }
-        a{
-            text-decoration: none;
-        } 
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body bgcolor="#f2f2f2">
-    <div class="container-fluid bord" style="text-align:center;">
-        <h1><font face="verdana" style="color: rgb(34, 20, 155);">PC Builder</font></h1>
+<body>
+
+<nav>
+    <a href="PCBuild.html" class="nav-logo">PC<span>BUILD</span></a>
+    <div class="nav-links">
+        <a href="PCBuild.html" class="active">Home</a>
+        <a href="build.php">My Build</a>
+        <a href="CPU.php">CPUs</a>
+        <a href="GPU.php">GPUs</a>
     </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-title">Build Your <span>Dream PC</span></div>
+    <div class="hero-sub">Browse components, check compatibility, and build the perfect machine.</div>
     <br>
-    <br>
-    <div >
-        <a href="build.php"><button class="build">BUILD YOUR OWN PC</button></a>
-    </div>
-    <div class="container" style="width: 400px; float:left; height:300px; margin:50px">
-        <img class="op" src="cpu.jpg" alt="CPU" width="400px" height="300px">
-        <a href="CPU.php"><button><div><font face="verdana" style="color: rgb(34, 20, 155);">CPUs</font></div></button></a>
-    </div>
-    <div class="container" style="width: 400px; float:left; height:300px; margin:50px">
-        <img class="op" src="gpu.jpg" alt="GPU" width="400px" height="300px">
-        <a href="GPU.php"><button><div><font face="verdana" style="color: rgb(34, 20, 155);">GPUs</font></div></button></a>
-    </div>
-    <div class="container" style="width: 400px; float:left; height:300px; margin:50px">
-        <img class="op" src="mb.jpg" alt="MotherBoard" width="400px" height="300px">
-        <a href="Motherboard.php"><button><div><font face="verdana" style="color: rgb(34, 20, 155);">MotherBoards</font></div></button></a>
-    </div>
-    <div class="container" style="width: 400px; float:left; height:300px; margin:50px">
-        <img class="op" src="ram.jpg" alt="RAM" width="400px" height="300px">
-        <a href="RAM.php"><button><div><font face="verdana" style="color: rgb(34, 20, 155);">RAMs</font></div></button></a>
-    </div>
-    <div class="container" style="width: 400px; float:left; height:300px; margin:50px">
-        <img class="op" src="ssd.jpg" alt="SSD" width="400px" height="300px">
-        <a href="ssd.php"><button><div><font face="verdana" style="color: rgb(34, 20, 155);">SSDs</font></div></button></a>
-    </div>
-    <div class="container" style="width: 400px; float:left; height:300px; margin:50px">
-        <img class="op" src="cases.jpg" alt="PCCase" width="400px" height="300px">
-        <a href="cases.php"><button><div><font face="verdana" style="color: rgb(34, 20, 155);">PC Cases</font></div></button></a>
-    </div>
-    <div class="container" style="width: 400px; float:left; height:300px; margin:50px">
-        <img class="op" src="psu.jpg" alt="PSU" width="400px" height="300px">
-        <a href="psu.php"><button><div><font face="verdana" style="color: rgb(34, 20, 155);">PSU</font></div></button></a>
-    </div>
+    <a href="build.php" class="btn btn-primary" style="font-size:1rem; padding:14px 36px; letter-spacing:2px;">
+        ⚡ START BUILDING
+    </a>
+</div>
+
+<!-- COMPONENT GRID -->
+<div class="component-grid">
+
+    <a href="CPU.php" class="grid-card">
+        <img src="cpu.jpg" alt="CPU">
+        <div class="grid-card-body">
+            <span>CPUs</span>
+            <span class="arrow">→</span>
+        </div>
+    </a>
+
+    <a href="GPU.php" class="grid-card">
+        <img src="gpu.jpg" alt="GPU">
+        <div class="grid-card-body">
+            <span>GPUs</span>
+            <span class="arrow">→</span>
+        </div>
+    </a>
+
+    <a href="Motherboard.php" class="grid-card">
+        <img src="mb.jpg" alt="Motherboard">
+        <div class="grid-card-body">
+            <span>Motherboards</span>
+            <span class="arrow">→</span>
+        </div>
+    </a>
+
+    <a href="RAM.php" class="grid-card">
+        <img src="ram.jpg" alt="RAM">
+        <div class="grid-card-body">
+            <span>RAMs</span>
+            <span class="arrow">→</span>
+        </div>
+    </a>
+
+    <a href="ssd.php" class="grid-card">
+        <img src="ssd.jpg" alt="SSD">
+        <div class="grid-card-body">
+            <span>SSDs</span>
+            <span class="arrow">→</span>
+        </div>
+    </a>
+
+    <a href="cases.php" class="grid-card">
+        <img src="cases.jpg" alt="PC Cases">
+        <div class="grid-card-body">
+            <span>PC Cases</span>
+            <span class="arrow">→</span>
+        </div>
+    </a>
+
+    <a href="psu.php" class="grid-card">
+        <img src="psu.jpg" alt="PSU">
+        <div class="grid-card-body">
+            <span>PSU</span>
+            <span class="arrow">→</span>
+        </div>
+    </a>
+
+</div>
+
+<footer>
+    © 2026 <span>PC BUILD</span> — All Rights Reserved
+</footer>
+
 </body>
 </html>
