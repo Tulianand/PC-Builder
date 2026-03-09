@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PSUs — PC Builder</title>
+    <title>PSUs — ByteMyBit</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav>
-    <a href="PCBuild.html" class="nav-logo">PC<span>BUILD</span></a>
+    <a href="PCBuild.html" class="nav-logo">ByteMy<span>Bit</span></a>
     <div class="nav-links">
         <a href="PCBuild.html">Home</a>
         <a href="build.php">My Build</a>
@@ -46,6 +46,6 @@
     mysqli_close($conn);
 ?>
 </div>
-<footer>© 2026 <span>PC BUILD</span> — All Rights Reserved</footer>
+<footer>© 2026 <span>ByteMyBit</span> — All Rights Reserved</footer>
 </body>
 </html>

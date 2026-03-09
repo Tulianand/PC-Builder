@@ -1,43 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title></title>
-	<style type="text/css">
-		div.form
-{
-    display: block;
-    text-align: center;
-}
-form
-{
-    display: inline-block;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: left;
-    font-size: 30px;
-    font-family: verdana;
-}
-
-	</style>
+    <title>Compare CPUs — ByteMyBit</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<br>
-	<br>
-	<br>
-	<br>
-	<br>
-	<br>
-	<br>
-	<br>
-	<br>
-	<div class="form">
-		<form action="cpu_compare.php" method="get">
-			CPU 1: <input type="text" name="cpu1">
-			CPU 2: <input type="text" name="cpu2"><br>
-		<input type="submit">
-		</form>
-	</div>
+
+<nav>
+    <a href="PCBuild.html" class="nav-logo">ByteMy<span>Bit</span></a>
+    <div class="nav-links">
+        <a href="PCBuild.html">Home</a>
+        <a href="build.php">My Build</a>
+        <a href="CPU.php">CPUs</a>
+        <a href="GPU.php">GPUs</a>
+    </div>
+</nav>
+
+<div class="page-header">
+    <h1>⚖ <span>Compare</span> CPUs</h1>
+</div>
+
+<div class="add-form">
+    <form action="cpu_compare.php" method="get" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <label>CPU 1:</label>
+        <input type="text" name="cpu1" placeholder="Type exact CPU name...">
+        <label>CPU 2:</label>
+        <input type="text" name="cpu2" placeholder="Type exact CPU name...">
+        <input type="submit" value="⚖ Compare">
+    </form>
+</div>
+
+<footer>
+    © 2026 <span>ByteMyBit</span> — All Rights Reserved
+</footer>
+
 </body>
 </html>

@@ -132,7 +132,7 @@ if (isset($_GET['budget']) && $_GET['budget'] > 0) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>PC Recommender — PC Build</title>
+    <title>PC Recommender — ByteMyBit</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -398,7 +398,7 @@ if (isset($_GET['budget']) && $_GET['budget'] > 0) {
 
 <!-- NAVBAR -->
 <nav class="navbar">
-    <div class="nav-logo">PCBUILD</div>
+    <div class="nav-logo">ByteMyBit</div>
     <div class="nav-links">
         <a href="PCBuild.html">HOME</a>
         <a href="build.php">MY BUILD</a>
@@ -489,7 +489,7 @@ foreach ($builds as $build):
 <?php endif; ?>
 
 <footer style="text-align:center; padding:30px; margin-top:40px; color:#aaa; font-family:'Exo 2',sans-serif; font-size:0.85rem; border-top:1px solid #eee;">
-    © 2026 <strong style="color:#e63946;">PC BUILD</strong> — All Rights Reserved
+    © 2026 <strong style="color:#e63946;">ByteMyBit</strong> — All Rights Reserved
 </footer>
 
 </body>

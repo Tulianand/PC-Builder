@@ -1,108 +1,78 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title></title>
+    <title>CPU Comparison — ByteMyBit</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<style type="text/css">
-	*
-	{
-		font-size: 30px;
-		font-family: verdana;
-	}
-	.left
-	{
-		margin-left: 12%;
-	}
-	.right
-	{
-		margin-right: 12%;
-	}
-	.bord{
-			width: 29%;
-		padding: 20px;
-            border: 5px solid rgb(0, 0, 0);
-            border-radius: 25px;
-            background-color: white;
-        }
-	 table,tr
-        {
-            border: 3px solid black;
-            border-collapse: collapse;
-        }
-</style>
 <body>
+
+<nav>
+    <a href="PCBuild.html" class="nav-logo">ByteMy<span>Bit</span></a>
+    <div class="nav-links">
+        <a href="PCBuild.html">Home</a>
+        <a href="build.php">My Build</a>
+        <a href="CPU.php">CPUs</a>
+        <a href="GPU.php">GPUs</a>
+    </div>
+</nav>
+
+<div class="page-header">
+    <h1>⚖ <span>CPU</span> Comparison</h1>
+    <a href="cpucmp.php" class="btn btn-outline">← Compare Again</a>
+</div>
+
+<div style="display: flex; gap: 32px; padding: 32px; flex-wrap: wrap; justify-content: center;">
+
 <?php
+    $conn = mysqli_connect("localhost", "root", "", "package");
 
-	$servername = "localhost";
-    $username = "root";
-    $password = "";
+    if (!$conn) {
+        die("Connection failed: " . mysqli_connect_error());
+    }
 
+    $name1 = $_GET["cpu1"];
+    $name2 = $_GET["cpu2"];
 
-    $conn = mysqli_connect($servername, $username, $password,"package");
+    $cpus = [$name1, $name2];
 
-	$name1="";
-	$name2="";
-  	$name1 = $_GET["cpu1"];
-	$name2 = $_GET["cpu2"];
-
-	if (!$conn) 
-        {
-            die("Connection failed: " . mysqli_connect_error());
-        }
-
-        $sql="SELECT name,date,no_of_cores,no_of_threads,fabrication,INSTRUCTION_SET,CACHE,MAX_TDP,BASE_FREQUENCY,MAX_FREQUENCY,PRICE FROM CPU where name='$name1';";
+    foreach ($cpus as $cpuname) {
+        $sql = "SELECT name,date,no_of_cores,no_of_threads,fabrication,INSTRUCTION_SET,CACHE,MAX_TDP,BASE_FREQUENCY,MAX_FREQUENCY,PRICE FROM CPU WHERE name='$cpuname';";
         $result = $conn->query($sql);
-        if (mysqli_num_rows($result) > 0) {
-           		$row = mysqli_fetch_assoc($result); 
-                echo "<div style='float:left' class='bord left'><h2>".$row["name"]."</h2>";
-                echo '<table style="width:49%">
-                
-                <tr><h4>DATE:</h4>'.$row["date"].'</tr>
-                <tr><h4>NO OF CORES:</h4>'.$row["no_of_cores"].'</tr>
-                <tr><h4>NO OF THREADS:</h4>'.$row["no_of_threads"].'</tr>
-                <tr><h4>FABRICATION :</h4>'.$row["fabrication"].'nm</tr>
-                <tr><h4>INSTRUCTION SET:</h4>'.$row["INSTRUCTION_SET"].'bit</tr>
-                <tr><h4>CACHE :</h4>'.$row["CACHE"].'MB</tr>
-                <tr><h4>MAX TDP:</h4>'.$row["MAX_TDP"].'W</tr>
-                <tr><h4>BASE FREQUENCY :</h4>'.$row["BASE_FREQUENCY"].'GHz</tr>
-                <tr><h4>MAX FREQUENCY :</h4>'.$row["MAX_FREQUENCY"].'GHz</tr>
-                <tr><h4>PRICE :</h4>'.$row["PRICE"].'</tr>
-                
-                </table></div>';
-                }
-	else {
-  echo "0 results";
-}
 
-	
-        $sql1="SELECT name,date,no_of_cores,no_of_threads,fabrication,INSTRUCTION_SET,CACHE,MAX_TDP,BASE_FREQUENCY,MAX_FREQUENCY,PRICE FROM CPU where name='$name2';";
-        $result = $conn->query($sql1);
-        if (mysqli_num_rows($result) > 0) {
-           		$row = mysqli_fetch_assoc($result); 
-                echo "<div style='float:right' class='bord right'><h2>".$row["name"]."</h2>";
-                echo '<table style="width:49%">
-          
-                <tr><h4>DATE:</h4>'.$row["date"].'</tr>
-                <tr><h4>NO OF CORES:</h4>'.$row["no_of_cores"].'</tr>
-                <tr><h4>NO OF THREADS:</h4>'.$row["no_of_threads"].'</tr>
-                <tr><h4>FABRICATION :</h4>'.$row["fabrication"].'nm</tr>
-                <tr><h4>INSTRUCTION SET:</h4>'.$row["INSTRUCTION_SET"].'bit</tr>
-                
-                <tr><h4>CACHE :</h4>'.$row["CACHE"].'MB</tr>
-                <tr><h4>MAX TDP:</h4>'.$row["MAX_TDP"].'W</tr>
-                <tr><h4>BASE FREQUENCY :</h4>'.$row["BASE_FREQUENCY"].'GHz</tr>
-                <tr><h4>MAX FREQUENCY :</h4>'.$row["MAX_FREQUENCY"].'GHz</tr>
-                <tr><h4>PRICE :</h4>'.$row["PRICE"].'</tr>
-                
-                </table></div>';
-                }
-	else {
-  echo "0 results";
-}
-        mysqli_close($conn);
-	
+        if ($result && mysqli_num_rows($result) > 0) {
+            $row = mysqli_fetch_assoc($result);
+            echo '<div class="component-card" style="flex:1; min-width:280px; max-width:480px;">';
+            echo '<h2>' . htmlspecialchars($row["name"]) . '</h2>';
+            echo '<table class="specs-table">';
+            echo '<tr><td>Release Date</td><td>' . $row["date"] . '</td></tr>';
+            echo '<tr><td>Cores</td><td>' . $row["no_of_cores"] . '</td></tr>';
+            echo '<tr><td>Threads</td><td>' . $row["no_of_threads"] . '</td></tr>';
+            echo '<tr><td>Fabrication</td><td>' . $row["fabrication"] . ' nm</td></tr>';
+            echo '<tr><td>Instruction Set</td><td>' . $row["INSTRUCTION_SET"] . '-bit</td></tr>';
+            echo '<tr><td>Cache</td><td>' . $row["CACHE"] . ' MB</td></tr>';
+            echo '<tr><td>Max TDP</td><td>' . $row["MAX_TDP"] . ' W</td></tr>';
+            echo '<tr><td>Base Frequency</td><td>' . $row["BASE_FREQUENCY"] . ' GHz</td></tr>';
+            echo '<tr><td>Max Frequency</td><td>' . $row["MAX_FREQUENCY"] . ' GHz</td></tr>';
+            echo '<tr><td class="price-cell">Price</td><td class="price-cell">₹ ' . number_format($row["PRICE"], 2) . '</td></tr>';
+            echo '</table>';
+            echo '</div>';
+        } else {
+            echo '<div class="component-card" style="flex:1; min-width:280px;">';
+            echo '<p style="color:#999;">❌ CPU not found: <strong>' . htmlspecialchars($cpuname) . '</strong></p>';
+            echo '</div>';
+        }
+    }
+
+    mysqli_close($conn);
 ?>
+
+</div>
+
+<footer>
+    © 2026 <span>ByteMyBit</span> — All Rights Reserved
+</footer>
+
 </body>
 </html>
